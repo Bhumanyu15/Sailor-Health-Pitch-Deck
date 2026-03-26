@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bhumanyu Singh Ranawat — Sailor Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#06111c;
+  color:#e8f2f7;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ── CSS VARIABLES ── */
+:root{
+  --bg:         #06111c;
+  --bg2:        #091929;
+  --teal:       #1ecfbe;
+  --teal-dim:   rgba(30,207,190,0.12);
+  --teal-mid:   rgba(30,207,190,0.4);
+  --sky:        #3b9ede;
+  --warm:       #f4a261;
+  --white:      #e8f2f7;
+  --muted:      #5a7a90;
+  --sub:        #8ba8bb;
+  --border:     rgba(30,207,190,0.1);
+  --card-bg:    rgba(255,255,255,0.03);
+  --radius:     16px;
+}
+
+/* ── CANVAS BG ── */
+#bg-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5vw;
+  height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;
+  transition:background 0.4s,border-color 0.4s;
+  border-bottom:1px solid transparent;
+}
+#nav.solid{
+  background:rgba(6,17,28,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--border);
+}
+.nav-brand{
+  font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;
+  color:var(--white);letter-spacing:0.02em;text-decoration:none;
+}
+.nav-brand .sep{color:var(--teal);margin:0 0.4rem;opacity:0.6;}
+.nav-links{
+  display:flex;align-items:center;gap:0.2rem;
+}
+.nav-link{
+  font-size:0.8rem;font-weight:500;color:var(--sub);
+  text-decoration:none;padding:0.45rem 0.9rem;border-radius:6px;
+  transition:color 0.2s,background 0.2s;letter-spacing:0.01em;
+}
+.nav-link:hover{color:var(--white);background:rgba(255,255,255,0.05);}
+.nav-link.active{color:var(--teal);}
+.nav-btn{
+  font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;
+  color:var(--bg);background:var(--teal);
+  padding:0.5rem 1.3rem;border-radius:6px;
+  text-decoration:none;letter-spacing:0.04em;
+  transition:opacity 0.2s,transform 0.15s;margin-left:0.6rem;
+}
+.nav-btn:hover{opacity:0.88;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--sub);transition:all 0.3s;}
+
+/* ── MOBILE NAV ── */
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:66px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:rgba(6,17,28,0.97);backdrop-filter:blur(16px);
+    padding:1rem 5vw 1.5rem;border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex;}
+  .nav-link{padding:0.75rem 0.5rem;}
+  .nav-btn{margin:0.75rem 0 0;text-align:center;display:block;}
+  .hamburger{display:flex;}
+}
+
+/* ── LAYOUT WRAPPER ── */
+.page{position:relative;z-index:1;}
+
+/* ── SECTION SHARED ── */
+.section{padding:6rem 5vw;max-width:1120px;margin:0 auto;}
+.section-sm{padding:4rem 5vw;max-width:1120px;margin:0 auto;}
+.eyebrow{
+  font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:0.6rem;
+}
+.eyebrow::before{
+  content:'';width:20px;height:1px;background:var(--teal);
+  opacity:0.6;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:800;
+  line-height:1.1;letter-spacing:-0.02em;color:var(--white);
+  margin-bottom:1rem;
+}
+.section-title .teal{color:var(--teal);}
+.section-sub{
+  font-size:1.05rem;color:var(--sub);line-height:1.75;
+  max-width:540px;margin-bottom:3rem;
+}
+hr.divider{border:none;border-top:1px solid var(--border);margin:0;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;padding:8rem 5vw 5rem;
+  position:relative;
+}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  background:rgba(30,207,190,0.08);
+  border:1px solid rgba(30,207,190,0.2);
+  color:var(--teal);padding:0.45rem 1rem;
+  border-radius:100px;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-chip .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--teal);animation:blink 2.2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.hero-name{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,8vw,7rem);font-weight:800;
+  line-height:0.95;letter-spacing:-0.03em;
+  color:var(--white);
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero-name .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--teal),var(--sky));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-desc{
+  font-size:clamp(1rem,1.8vw,1.2rem);color:var(--sub);
+  line-height:1.75;max-width:560px;
+  margin-bottom:2.5rem;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+.hero-desc strong{color:var(--white);font-weight:500;}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary{
+  font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;
+  background:var(--teal);color:var(--bg);
+  padding:0.85rem 2rem;border-radius:8px;
+  text-decoration:none;letter-spacing:0.04em;
+  transition:opacity 0.2s,transform 0.15s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-primary:hover{opacity:0.88;transform:translateY(-2px);}
+.btn-outline{
+  font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;
+  background:transparent;color:var(--white);
+  padding:0.85rem 2rem;border-radius:8px;
+  border:1px solid rgba(255,255,255,0.15);
+  text-decoration:none;letter-spacing:0.04em;
+  transition:border-color 0.2s,color 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+
+.hero-stats{
+  position:absolute;bottom:3rem;right:5vw;
+  display:flex;gap:2rem;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.hero-stat{text-align:right;}
+.hero-stat-num{
+  font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;
+  color:var(--white);line-height:1;
+}
+.hero-stat-num .teal{color:var(--teal);}
+.hero-stat-label{font-size:0.72rem;color:var(--muted);margin-top:0.2rem;letter-spacing:0.04em;}
+
+.hero-scroll-hint{
+  position:absolute;bottom:3rem;left:5vw;
+  font-size:0.72rem;letter-spacing:0.12em;color:var(--muted);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:0.6rem;
+  animation:fadeUp 0.7s 0.5s ease both;
+}
+.scroll-bar{
+  width:1px;height:32px;background:rgba(255,255,255,0.1);
+  position:relative;overflow:hidden;
+}
+.scroll-bar::after{
+  content:'';position:absolute;top:-100%;width:100%;height:100%;
+  background:var(--teal);animation:scrollBar 1.8s ease infinite;
+}
+@keyframes scrollBar{to{top:100%;}}
+
+/* ── MATCH SECTION ── */
+#match{background:var(--bg2);}
+.match-inner{
+  max-width:1120px;margin:0 auto;padding:5rem 5vw;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.match-card{
+  background:var(--card-bg);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:2.2rem;
+}
+.match-card-title{
+  font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:1.6rem;
+}
+.match-row{
+  display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem;
+}
+.match-row:last-child{margin-bottom:0;}
+.match-name{font-size:0.85rem;color:var(--sub);flex:1;font-weight:500;}
+.match-track{
+  flex:2;height:4px;background:rgba(255,255,255,0.06);
+  border-radius:100px;overflow:hidden;
+}
+.match-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--teal),var(--sky));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+.match-fill.go{transform:scaleX(1);}
+.match-pct{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--teal);width:2.6rem;text-align:right;}
+.match-big{
+  margin-top:1.8rem;padding-top:1.6rem;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:1.2rem;
+}
+.match-big-num{
+  font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;
+  color:var(--white);line-height:1;
+}
+.match-big-num sup{font-size:1.4rem;color:var(--teal);}
+.match-big-info{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+.match-big-info strong{display:block;color:var(--white);font-size:0.95rem;margin-bottom:0.2rem;}
+
+.match-right{}
+.match-right .section-title{font-size:clamp(1.6rem,3vw,2.2rem);}
+
+/* ── WHY SECTION ── */
+#why{}
+.why-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.why-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:2rem;
+  transition:background 0.25s,border-color 0.25s,transform 0.25s;
+}
+.why-card:hover{
+  background:rgba(30,207,190,0.04);
+  border-color:rgba(30,207,190,0.25);
+  transform:translateY(-3px);
+}
+.why-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(30,207,190,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1.2rem;
+}
+.why-card h3{
+  font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;
+  color:var(--white);margin-bottom:0.6rem;
+}
+.why-card p{font-size:0.88rem;color:var(--sub);line-height:1.7;}
+.why-proof{
+  font-size:0.72rem;font-weight:600;color:var(--teal);
+  margin-top:1rem;letter-spacing:0.04em;
+}
+
+/* ── METRICS BAND ── */
+#metrics{
+  background:linear-gradient(135deg,rgba(30,207,190,0.06) 0%,rgba(59,158,222,0.04) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.metrics-inner{
+  max-width:1120px;margin:0 auto;padding:4rem 5vw;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.metric-item{
+  padding:2rem;text-align:center;
+  border-right:1px solid var(--border);
+}
+.metric-item:last-child{border-right:none;}
+.metric-num{
+  font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;
+  color:var(--white);line-height:1;
+  margin-bottom:0.4rem;
+}
+.metric-num span{color:var(--teal);}
+.metric-label{font-size:0.78rem;color:var(--muted);line-height:1.4;letter-spacing:0.02em;}
+
+/* ── EXPERIENCE SECTION ── */
+#experience{}
+.exp-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+.exp-timeline{display:flex;flex-direction:column;gap:0;}
+.exp-item{
+  display:flex;gap:1.5rem;
+  padding:1.8rem 0;
+  border-bottom:1px solid var(--border);
+}
+.exp-item:last-child{border-bottom:none;}
+.exp-dot-col{
+  display:flex;flex-direction:column;align-items:center;padding-top:4px;
+}
+.exp-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--teal);flex-shrink:0;
+  box-shadow:0 0 8px rgba(30,207,190,0.5);
+}
+.exp-line{flex:1;width:1px;background:var(--border);margin-top:8px;}
+.exp-body{flex:1;}
+.exp-period{font-size:0.72rem;color:var(--muted);letter-spacing:0.06em;margin-bottom:0.3rem;text-transform:uppercase;}
+.exp-role{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--white);margin-bottom:0.2rem;}
+.exp-org{font-size:0.82rem;color:var(--teal);margin-bottom:0.7rem;font-weight:500;}
+.exp-bullets{list-style:none;}
+.exp-bullets li{
+  font-size:0.83rem;color:var(--sub);line-height:1.65;
+  padding-left:1rem;position:relative;margin-bottom:0.3rem;
+}
+.exp-bullets li::before{
+  content:'';position:absolute;left:0;top:0.55em;
+  width:4px;height:4px;border-radius:50%;background:var(--teal);opacity:0.5;
+}
+
+.exp-right{display:flex;flex-direction:column;gap:1.2rem;}
+.proof-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.8rem;
+  border-left:2px solid var(--teal);
+  transition:background 0.2s;
+}
+.proof-card:hover{background:rgba(30,207,190,0.03);}
+.proof-tag{
+  font-size:0.68rem;font-weight:700;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:0.5rem;
+}
+.proof-text{font-size:0.86rem;color:var(--sub);line-height:1.65;margin-bottom:0.7rem;}
+.proof-metric{
+  font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;
+  color:var(--white);
+}
+
+/* ── PROJECT HIGHLIGHT ── */
+#project{background:var(--bg2);}
+.project-inner{
+  max-width:1120px;margin:0 auto;padding:5rem 5vw;
+}
+.project-card{
+  background:linear-gradient(135deg,rgba(30,207,190,0.06),rgba(59,158,222,0.04));
+  border:1px solid rgba(30,207,190,0.2);
+  border-radius:20px;padding:3rem;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;
+}
+.project-card .eyebrow{margin-bottom:0.8rem;}
+.project-card h2{
+  font-family:'Syne',sans-serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:800;
+  color:var(--white);line-height:1.2;margin-bottom:1rem;
+}
+.project-card p{font-size:0.9rem;color:var(--sub);line-height:1.75;}
+.project-pills{
+  display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.2rem;
+}
+.pill{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.04em;
+  padding:0.35rem 0.8rem;border-radius:100px;
+  background:rgba(30,207,190,0.08);
+  border:1px solid rgba(30,207,190,0.15);
+  color:var(--teal);
+}
+.project-right{display:flex;flex-direction:column;gap:1rem;}
+.mini-metric{
+  background:rgba(0,0,0,0.2);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.mini-metric-icon{font-size:1.3rem;}
+.mini-metric-num{
+  font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;
+  color:var(--white);line-height:1;
+}
+.mini-metric-label{font-size:0.75rem;color:var(--muted);margin-top:0.1rem;}
+
+/* ── MISSION SECTION ── */
+#mission{}
+.mission-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:20px;padding:3.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+}
+.mission-left h2{
+  font-family:'Syne',sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;
+  line-height:1.2;color:var(--white);margin-bottom:1rem;
+}
+.mission-left h2 em{font-style:italic;color:var(--teal);}
+.mission-left p{font-size:0.9rem;color:var(--sub);line-height:1.75;}
+.mission-quote{
+  border-left:2px solid var(--teal);padding-left:1.5rem;
+}
+.mission-quote blockquote{
+  font-family:'Syne',sans-serif;font-size:1.1rem;font-style:italic;font-weight:500;
+  color:var(--white);line-height:1.6;margin-bottom:0.8rem;
+}
+.mission-quote cite{font-size:0.76rem;color:var(--muted);font-style:normal;}
+
+/* ── SKILLS SECTION ── */
+#skills{background:var(--bg2);}
+.skills-inner{max-width:1120px;margin:0 auto;padding:5rem 5vw;}
+.skills-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;
+}
+.skill-group{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.6rem;
+}
+.skill-group-label{
+  font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:1rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.45rem;}
+.s-tag{
+  font-size:0.78rem;font-weight:500;
+  padding:0.3rem 0.75rem;border-radius:6px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  color:rgba(255,255,255,0.65);
+}
+.s-tag.hi{
+  background:rgba(30,207,190,0.1);
+  border-color:rgba(30,207,190,0.2);
+  color:var(--teal);
+}
+.cert-row{
+  display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;
+}
+.cert-badge{
+  font-size:0.72rem;font-weight:600;
+  padding:0.4rem 0.9rem;border-radius:6px;
+  background:rgba(244,162,97,0.08);
+  border:1px solid rgba(244,162,97,0.2);
+  color:var(--warm);letter-spacing:0.02em;
+}
+
+/* ── CTA SECTION ── */
+#cta{
+  background:linear-gradient(135deg,rgba(30,207,190,0.08) 0%,rgba(59,158,222,0.05) 100%);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.cta-inner{max-width:620px;margin:0 auto;padding:6rem 5vw;}
+.cta-inner .eyebrow{justify-content:center;}
+.cta-inner .section-title{text-align:center;}
+.cta-inner .section-title em{font-style:italic;color:var(--teal);}
+.cta-inner p{text-align:center;font-size:1rem;color:var(--sub);line-height:1.75;margin-bottom:2.5rem;}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.cta-contacts{
+  display:flex;justify-content:center;gap:2rem;margin-top:2rem;flex-wrap:wrap;
+}
+.cta-contact{
+  font-size:0.82rem;color:var(--muted);text-decoration:none;
+  display:flex;align-items:center;gap:0.4rem;
+  transition:color 0.2s;
+}
+.cta-contact:hover{color:var(--teal);}
+
+/* ── FOOTER ── */
+#footer{
+  padding:2rem 5vw;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-name{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--sub);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-link{font-size:0.75rem;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-link:hover{color:var(--teal);}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .metrics-inner{grid-template-columns:repeat(2,1fr);}
+  .metric-item{border-right:none;border-bottom:1px solid var(--border);}
+  .metric-item:nth-child(odd){border-right:1px solid var(--border);}
+  .metric-item:last-child,.metric-item:nth-last-child(2):nth-child(odd){border-bottom:none;}
+  .exp-grid{grid-template-columns:1fr;}
+  .match-inner{grid-template-columns:1fr;}
+  .project-card{grid-template-columns:1fr;}
+  .mission-card{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  .why-grid{grid-template-columns:1fr;}
+  .hero-stats{display:none;}
+  .hero-scroll-hint{display:none;}
+  .skills-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-brand" href="#hero">BSR <span class="sep">/</span> Sailor Health</a>
+  <div class="nav-links" id="nav-links">
+    <a class="nav-link" href="#match">Fit</a>
+    <a class="nav-link" href="#why">Why Sailor</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link" href="#project">Projects</a>
+    <a class="nav-link" href="#mission">Mission</a>
+    <a class="nav-btn" href="mailto:bhumanyu.singh007@gmail.com">Get in Touch</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-chip">
+    <span class="dot"></span>
+    Healthcare Business Analyst · Remote · Open to Sailor Health
+  </div>
+  <h1 class="hero-name">
+    Bhumanyu
+    <span class="line2">Singh Ranawat</span>
+  </h1>
+  <p class="hero-desc">
+    <strong>MS Business Analytics · DePaul University · 4.0 GPA.</strong><br/>
+    I track clinical KPIs, optimize patient workflows, and translate frontline healthcare data into decisions that improve care — exactly the work Sailor Health needs to scale mental wellness for older adults.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#match">See the Match →</a>
+    <a class="btn-outline" href="https://www.linkedin.com/in/bhumanyu-ranawat/" target="_blank">LinkedIn ↗</a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-bar"></div>
+    Scroll to explore
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">390K<span class="teal">+</span></div>
+      <div class="hero-stat-label">Records standardized</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">30<span class="teal">%</span></div>
+      <div class="hero-stat-label">Efficiency gain</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">4<span class="teal">.0</span></div>
+      <div class="hero-stat-label">GPA</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── MATCH ── -->
+<section id="match">
+  <div class="match-inner">
+    <div class="match-right reveal">
+      <div class="eyebrow">Role Match</div>
+      <h2 class="section-title">84% match —<br/>let's close<br/>the <span class="teal">other 16%.</span></h2>
+      <p style="font-size:0.95rem;color:var(--sub);line-height:1.75;">The match score shows qualification — but the real case is deeper. Three years across healthcare, pharma, and investment data built exactly the combination Sailor's business analyst role requires.</p>
+    </div>
+    <div class="match-card reveal">
+      <div class="match-card-title">Match Breakdown — Sailor Health</div>
+      <div class="match-row">
+        <span class="match-name">Overall Fit</span>
+        <div class="match-track"><div class="match-fill" data-w="0.84"></div></div>
+        <span class="match-pct">84%</span>
+      </div>
+      <div class="match-row">
+        <span class="match-name">Experience Level</span>
+        <div class="match-track"><div class="match-fill" data-w="1.0"></div></div>
+        <span class="match-pct">100%</span>
+      </div>
+      <div class="match-row">
+        <span class="match-name">Skills</span>
+        <div class="match-track"><div class="match-fill" data-w="0.80"></div></div>
+        <span class="match-pct">80%</span>
+      </div>
+      <div class="match-row">
+        <span class="match-name">Industry Experience</span>
+        <div class="match-track"><div class="match-fill" data-w="0.75"></div></div>
+        <span class="match-pct">75%</span>
+      </div>
+      <div class="match-big">
+        <div class="match-big-num">84<sup>%</sup></div>
+        <div class="match-big-info">
+          <strong>Good Match</strong>
+          Healthcare ops · SQL · AI-fluent · Clinical KPI design · BRD / UAT
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── METRICS BAND ── -->
+<div id="metrics">
+  <div class="metrics-inner">
+    <div class="metric-item reveal">
+      <div class="metric-num">390K<span>+</span></div>
+      <div class="metric-label">Portfolio records standardized at Morningstar with AI + SQL</div>
+    </div>
+    <div class="metric-item reveal">
+      <div class="metric-num">30<span>%</span></div>
+      <div class="metric-label">Reduction in analysis time via AI-augmented workflows</div>
+    </div>
+    <div class="metric-item reveal">
+      <div class="metric-num">1.5<span>d</span></div>
+      <div class="metric-label">Shorter month-end close via Claude-assisted reconciliation</div>
+    </div>
+    <div class="metric-item reveal">
+      <div class="metric-num">4<span>.0</span></div>
+      <div class="metric-label">GPA — MS Business Analytics, DePaul University Chicago</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- ── WHY SAILOR ── -->
+<section id="why">
+  <div class="section">
+    <div class="eyebrow reveal">Why This Role</div>
+    <h2 class="section-title reveal">Built for Sailor Health's<br/>exact <span class="teal">operational layer.</span></h2>
+    <p class="section-sub reveal">Mental health access for older adults is one of the defining challenges of the next decade. Sailor is solving it with AI and clinical empathy — the exact intersection my background was built for.</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">📊</div>
+        <h3>Clinical KPI Ownership</h3>
+        <p>At DNS Hospitals I designed and tracked operational KPIs — billing performance, processing time, forecast accuracy — in Power BI and SAP ERP. Retention, NPS, and clinical outcomes at Sailor are the same muscle.</p>
+        <div class="why-proof">→ DNS Hospitals · 15% processing time ↓</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🤖</div>
+        <h3>Genuinely AI-Fluent</h3>
+        <p>I use Claude and ChatGPT daily — not as a novelty, but to ship faster. At Macleods, Claude-assisted reconciliation workflows improved accuracy by 20% and cut month-end close by 1.5 days.</p>
+        <div class="why-proof">→ Macleods Pharma · 20% accuracy ↑</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🔁</div>
+        <h3>Product ↔ Data Translator</h3>
+        <p>At Morningstar and Macleods I authored BRDs, User Stories, and stakeholder insights that increased reporting adoption by 25%. At Sailor, I'd own the bridge between therapist data and engineering roadmaps.</p>
+        <div class="why-proof">→ Macleods · 25% reporting adoption ↑</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="section-title reveal">Three roles.<br/>All <span class="teal">directly relevant.</span></h2>
+    <div class="exp-grid">
+
+      <div class="exp-timeline reveal">
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line"></div></div>
+          <div class="exp-body">
+            <div class="exp-period">Sep 2025 – Dec 2025</div>
+            <div class="exp-role">Business Analyst — Investment Data Operations</div>
+            <div class="exp-org">Morningstar · Chicago, IL</div>
+            <ul class="exp-bullets">
+              <li>Standardized 390K+ portfolio records using SQL, Python, and ChatGPT — reduced analysis time 30%</li>
+              <li>Built Power BI and Tableau dashboards surfacing operational and governance KPIs</li>
+              <li>Performed root-cause analysis on classification discrepancies; reduced manual review effort 30%</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div><div class="exp-line"></div></div>
+          <div class="exp-body">
+            <div class="exp-period">Jun 2024 – Oct 2024</div>
+            <div class="exp-role">Business Analyst — Financial Operations</div>
+            <div class="exp-org">Macleods Pharmaceuticals Ltd. · India</div>
+            <ul class="exp-bullets">
+              <li>Authored BRDs and User Stories for reporting automation — 25% adoption increase</li>
+              <li>Automated reconciliation workflows using Excel Power Query and Claude — 20% accuracy ↑, close 1.5d shorter</li>
+              <li>Analyzed SAP vendor data in Power BI; reduced payment delays 15%</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-dot-col"><div class="exp-dot"></div></div>
+          <div class="exp-body">
+            <div class="exp-period">Jul 2023 – Jun 2024</div>
+            <div class="exp-role">Business Analyst — Healthcare Operations</div>
+            <div class="exp-org">DNS Hospitals · India</div>
+            <ul class="exp-bullets">
+              <li>Led UAT for reengineered approval workflow; resolved 100% of pre-launch defects</li>
+              <li>Reengineered billing and cash-flow forecasting — improved forecast accuracy 12%</li>
+              <li>Designed and tracked KPIs in Power BI and SAP ERP for revenue visibility</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-right reveal">
+        <div class="proof-card">
+          <div class="proof-tag">Morningstar · AI-Augmented Analytics</div>
+          <div class="proof-text">Used SQL, Python, and ChatGPT to clean and standardize 390K+ investment portfolio records. Delivered governance dashboards that surfaced KPI gaps for leadership review discussions.</div>
+          <div class="proof-metric">390K Records · 30% Faster</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-tag">Macleods · AI-Assisted Automation</div>
+          <div class="proof-text">Automated monthly reconciliation using Excel Power Query and Claude — named tool, real result. Reduced close cycle by 1.5 days and improved accuracy 20%.</div>
+          <div class="proof-metric">20% Accuracy ↑ · 1.5d Close ↓</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-tag">DNS Hospitals · Clinical Ops</div>
+          <div class="proof-text">Resolved 100% of pre-launch UAT defects on a reengineered approval workflow. Redesigned billing forecasting models that improved accuracy 12% across a 500-bed hospital system.</div>
+          <div class="proof-metric">100% Defects Resolved · 15% Time ↓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── PROJECT ── -->
+<section id="project">
+  <div class="project-inner">
+    <div class="eyebrow reveal">Standout Project</div>
+    <div class="project-card reveal">
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.5rem">Most Relevant to Sailor</div>
+        <h2>Healthcare Operations<br/>KPI Dashboard</h2>
+        <p>Mapped patient onboarding and therapy workflows from intake to session delivery, then built an interactive Power BI dashboard (integrated with Excel Power Query) to monitor the metrics that matter most: utilization rates, patient retention, revenue cycle performance, and capacity.</p>
+        <p style="margin-top:0.8rem">The goal was to surface operational bottlenecks before they became care quality problems — exactly the analytical layer Sailor Health needs between clinical operations and product development.</p>
+        <div class="project-pills">
+          <span class="pill">Power BI</span>
+          <span class="pill">Excel Power Query</span>
+          <span class="pill">Patient Onboarding</span>
+          <span class="pill">Retention Tracking</span>
+          <span class="pill">Revenue Cycle</span>
+          <span class="pill">Capacity Planning</span>
+        </div>
+      </div>
+      <div class="project-right">
+        <div class="mini-metric">
+          <span class="mini-metric-icon">🏥</span>
+          <div>
+            <div class="mini-metric-num">500+</div>
+            <div class="mini-metric-label">Bed hospital system experience base</div>
+          </div>
+        </div>
+        <div class="mini-metric">
+          <span class="mini-metric-icon">📈</span>
+          <div>
+            <div class="mini-metric-num">KPI ×6</div>
+            <div class="mini-metric-label">Utilization, retention, NPS, revenue, billing, capacity</div>
+          </div>
+        </div>
+        <div class="mini-metric">
+          <span class="mini-metric-icon">🔗</span>
+          <div>
+            <div class="mini-metric-num">Direct Fit</div>
+            <div class="mini-metric-label">Maps 1:1 to Sailor's operational layer</div>
+          </div>
+        </div>
+        <div class="mini-metric">
+          <span class="mini-metric-icon">🤖</span>
+          <div>
+            <div class="mini-metric-num">AI Stack</div>
+            <div class="mini-metric-label">Claude + ChatGPT used in all recent work</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── MISSION ── -->
+<section id="mission">
+  <div class="section">
+    <div class="eyebrow reveal">Mission Alignment</div>
+    <div class="mission-card reveal">
+      <div class="mission-left">
+        <h2>I care about <em>older adults</em> getting the mental health support they deserve.</h2>
+        <p>The intersection of aging, mental health access, and AI-powered care is one of the defining healthcare challenges of the next decade. Sailor isn't just building software — it's building access. That's not a job description to me, it's a problem worth solving.</p>
+      </div>
+      <div class="mission-quote">
+        <blockquote>"The best healthcare analytics work happens when the analyst understands what it means for a real patient to fall through the cracks."</blockquote>
+        <cite>— Lesson from resolving 100% of pre-launch defects before go-live at DNS Hospitals</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="eyebrow reveal">Technical Skills</div>
+    <h2 class="section-title reveal">The <span class="teal">full stack</span><br/>behind the numbers.</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Analytics & Data</div>
+        <div class="skill-tags">
+          <span class="s-tag hi">SQL</span>
+          <span class="s-tag hi">Python (Pandas)</span>
+          <span class="s-tag hi">Power BI</span>
+          <span class="s-tag hi">Tableau</span>
+          <span class="s-tag">Excel / Power Query</span>
+          <span class="s-tag">Google Sheets</span>
+          <span class="s-tag">Snowflake</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-label">Business Analysis</div>
+        <div class="skill-tags">
+          <span class="s-tag hi">BRD / User Stories</span>
+          <span class="s-tag hi">UAT</span>
+          <span class="s-tag hi">KPI Design</span>
+          <span class="s-tag">Stakeholder Mgmt</span>
+          <span class="s-tag">Root Cause Analysis</span>
+          <span class="s-tag">Process Mapping</span>
+          <span class="s-tag">Agile / Scrum</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-label">AI &amp; Domain</div>
+        <div class="skill-tags">
+          <span class="s-tag hi">Claude</span>
+          <span class="s-tag hi">ChatGPT</span>
+          <span class="s-tag">Microsoft Copilot</span>
+          <span class="s-tag">SAP ERP</span>
+          <span class="s-tag hi">Healthcare Ops</span>
+          <span class="s-tag">Pharma Ops</span>
+          <span class="s-tag">Financial Modeling</span>
+        </div>
+      </div>
+    </div>
+    <div class="cert-row reveal">
+      <span class="cert-badge">Google Data Analytics Certificate</span>
+      <span class="cert-badge">Bloomberg Finance Fundamentals</span>
+      <span class="cert-badge">IBM Cybersecurity Intro</span>
+      <span class="cert-badge">CMA — In Progress</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="eyebrow">Let's Connect</div>
+    <h2 class="section-title">Ready to talk about <em>care operations</em> that actually work.</h2>
+    <p>I'd love 15 minutes to walk through how my healthcare analytics background maps to what Sailor is building. Let's make older adult mental health a data-driven priority.</p>
+    <div class="cta-actions">
+      <a class="btn-primary" href="mailto:bhumanyu.singh007@gmail.com">Send a Message →</a>
+      <a class="btn-outline" href="https://www.linkedin.com/in/bhumanyu-ranawat/" target="_blank">View LinkedIn ↗</a>
+    </div>
+    <div class="cta-contacts">
+      <a class="cta-contact" href="tel:+13128256414">📞 +1 (312) 825-6414</a>
+      <a class="cta-contact" href="mailto:bhumanyu.singh007@gmail.com">✉ bhumanyu.singh007@gmail.com</a>
+      <span class="cta-contact">📍 Chicago, IL — Remote OK</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="footer-name">Bhumanyu Singh Ranawat © 2026</div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://www.linkedin.com/in/bhumanyu-ranawat/" target="_blank">LinkedIn</a>
+    <a class="footer-link" href="mailto:bhumanyu.singh007@gmail.com">Email</a>
+    <a class="footer-link" href="tel:+13128256414">Phone</a>
+  </div>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+/* ─── CANVAS BACKGROUND ─── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Nodes for the network — represent connection/care nodes
+const nodes = [];
+const NODE_COUNT = 55;
+for (let i = 0; i < NODE_COUNT; i++) {
+  nodes.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    r: Math.random() * 2 + 1
+  });
+}
+
+let scrollRatio = 0;
+window.addEventListener('scroll', () => {
+  scrollRatio = Math.min(window.scrollY / (document.body.scrollHeight - window.innerHeight), 1);
+}, { passive: true });
+
+function drawBg() {
+  // Deep ocean-teal background matching Sailor Health's care/calm vibe
+  ctx.clearRect(0, 0, W, H);
+
+  // Multi-stop radial gradient — shifts subtly with scroll
+  const cx = W * 0.5, cy = H * (0.3 + scrollRatio * 0.4);
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.85);
+  g.addColorStop(0,   `rgba(8,30,48,1)`);
+  g.addColorStop(0.4, `rgba(6,17,28,1)`);
+  g.addColorStop(1,   `rgba(4,11,18,1)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft ambient glow blob — top left (teal)
+  const glow1 = ctx.createRadialGradient(W * 0.1, H * 0.15, 0, W * 0.1, H * 0.15, W * 0.4);
+  glow1.addColorStop(0, `rgba(30,207,190,${0.04 + scrollRatio * 0.03})`);
+  glow1.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow1;
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft ambient glow — bottom right (sky blue)
+  const glow2 = ctx.createRadialGradient(W * 0.88, H * 0.8, 0, W * 0.88, H * 0.8, W * 0.45);
+  glow2.addColorStop(0, `rgba(59,158,222,${0.03 + scrollRatio * 0.03})`);
+  glow2.addColorStop(1, 'transparent');
+  ctx.fillStyle = glow2;
+  ctx.fillRect(0, 0, W, H);
+
+  // Update nodes
+  nodes.forEach(n => {
+    n.x += n.vx; n.y += n.vy;
+    if (n.x < 0) n.x = W; if (n.x > W) n.x = 0;
+    if (n.y < 0) n.y = H; if (n.y > H) n.y = 0;
+  });
+
+  // Draw connections (care-network metaphor)
+  const MAX_DIST = 140;
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const dx = nodes[i].x - nodes[j].x;
+      const dy = nodes[i].y - nodes[j].y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < MAX_DIST) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(30,207,190,${(1 - d / MAX_DIST) * 0.07})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Draw nodes
+  nodes.forEach(n => {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(30,207,190,0.18)`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+/* ─── NAV SCROLL ─── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 30);
+}, { passive: true });
+
+/* ─── ACTIVE NAV LINK ─── */
+const sections = ['hero','match','why','experience','project','mission','cta'];
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) cur = id;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + cur);
+  });
+}, { passive: true });
+
+/* ─── HAMBURGER ─── */
+function toggleMenu() {
+  document.getElementById('nav-links').classList.toggle('open');
+}
+
+/* ─── SCROLL REVEAL ─── */
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 80);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => ro.observe(el));
+
+/* ─── MATCH BARS ─── */
+const bars = document.querySelectorAll('.match-fill');
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      bars.forEach((b, i) => {
+        setTimeout(() => {
+          b.style.transform = `scaleX(${b.dataset.w})`;
+          b.classList.add('go');
+        }, i * 120 + 200);
+      });
+      barObs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+const matchCard = document.querySelector('.match-card');
+if (matchCard) barObs.observe(matchCard);
+</script>
+</body>
+</html>
